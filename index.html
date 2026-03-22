@@ -2,180 +2,451 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Bilgesu Çakır</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilgesu Çakır • Personal Site</title>
+  <meta
+    name="description"
+    content="Bilgesu Çakır kişisel web sitesi"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg-1: #fff7fb;
+      --bg-2: #fdeef5;
+      --bg-3: #f9dce9;
+      --card: rgba(255, 255, 255, 0.55);
+      --card-border: rgba(255, 255, 255, 0.7);
+      --text: #5d4450;
+      --muted: #8a6a77;
+      --accent: #e89ab7;
+      --accent-2: #f3b7cd;
+      --accent-3: #fff0f6;
+      --shadow: 0 20px 60px rgba(202, 136, 164, 0.18);
+    }
+
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
     }
 
     body {
-      height: 100vh;
-      background: radial-gradient(circle at 20% 30%, #1e3a8a, #020617);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 30%),
+        radial-gradient(circle at 85% 15%, rgba(255, 223, 236, 0.8) 0%, rgba(255,255,255,0) 28%),
+        radial-gradient(circle at 80% 85%, rgba(248, 204, 221, 0.65) 0%, rgba(255,255,255,0) 30%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .bg-blur {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
       overflow: hidden;
     }
 
-    /* glow */
-    body::before {
-      content: "";
+    .orb {
       position: absolute;
-      width: 400px;
-      height: 400px;
-      background: #3b82f6;
-      filter: blur(120px);
-      top: 10%;
-      left: 10%;
-      opacity: 0.4;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.55;
+      animation: floatSoft 12s ease-in-out infinite;
     }
 
-    body::after {
-      content: "";
-      position: absolute;
+    .orb.one {
+      width: 260px;
+      height: 260px;
+      background: #ffd8e6;
+      top: 6%;
+      left: 8%;
+    }
+
+    .orb.two {
+      width: 340px;
+      height: 340px;
+      background: #f6bfd4;
+      right: 5%;
+      top: 8%;
+      animation-delay: -4s;
+    }
+
+    .orb.three {
       width: 300px;
       height: 300px;
-      background: #22c55e;
-      filter: blur(120px);
+      background: #ffe8f1;
+      left: 18%;
+      bottom: 2%;
+      animation-delay: -8s;
+    }
+
+    .orb.four {
+      width: 200px;
+      height: 200px;
+      background: #f4c6da;
+      right: 14%;
       bottom: 10%;
-      right: 10%;
-      opacity: 0.3;
+      animation-delay: -2s;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 14px rgba(255,255,255,0.9);
+      animation: twinkle 3.5s ease-in-out infinite;
+    }
+
+    .sparkles span:nth-child(1) { top: 14%; left: 25%; animation-delay: 0s; }
+    .sparkles span:nth-child(2) { top: 22%; right: 18%; animation-delay: 1s; }
+    .sparkles span:nth-child(3) { bottom: 18%; left: 20%; animation-delay: 2s; }
+    .sparkles span:nth-child(4) { bottom: 22%; right: 25%; animation-delay: 0.6s; }
+    .sparkles span:nth-child(5) { top: 48%; left: 12%; animation-delay: 1.6s; }
+    .sparkles span:nth-child(6) { top: 56%; right: 10%; animation-delay: 2.3s; }
+
+    .shell {
+      width: min(760px, 100%);
+      position: relative;
+      z-index: 2;
     }
 
     .card {
-      backdrop-filter: blur(20px);
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 24px;
-      padding: 50px;
-      text-align: center;
-      max-width: 600px;
-      width: 90%;
-      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+      position: relative;
+      padding: 42px 34px 30px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: riseIn 0.9s ease;
+    }
+
+    .topline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7adc8, #e58cb0);
+      box-shadow: 0 0 0 6px rgba(232,154,183,0.12);
+      animation: pulse 2s infinite;
+      flex: 0 0 auto;
     }
 
     h1 {
-      font-size: 40px;
-      font-weight: 800;
-      margin-bottom: 12px;
+      margin: 0 0 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: #624654;
     }
 
-    /* typing text */
-    .typing {
+    .lead {
+      margin: 0;
+      font-size: clamp(16px, 2.2vw, 19px);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .type-row {
+      margin-top: 22px;
+      min-height: 34px;
       font-size: 16px;
-      color: #cbd5f5;
-      min-height: 24px;
-      margin-bottom: 30px;
+      color: #7a5866;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .typing-text {
+      display: inline;
     }
 
     .cursor {
       display: inline-block;
-      width: 8px;
-      background: #38bdf8;
-      margin-left: 4px;
-      animation: blink 1s infinite;
+      width: 9px;
+      height: 1.1em;
+      border-radius: 4px;
+      background: #d98aaa;
+      animation: blink 1s step-end infinite;
+      transform: translateY(2px);
+    }
+
+    .tags {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.8);
+      color: #8a6875;
+      font-size: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(221, 157, 181, 0.18);
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      text-decoration: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #e89ab7, #d987a8);
+      box-shadow: 0 16px 30px rgba(217, 135, 168, 0.26);
+    }
+
+    .btn-secondary {
+      color: #7d5a68;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(255,255,255,0.85);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 20px 34px rgba(217, 135, 168, 0.3);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 14px 28px rgba(221, 157, 181, 0.16);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: #9a7885;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .mini-heart {
+      display: inline-block;
+      animation: bob 1.8s ease-in-out infinite;
+    }
+
+    .corner-glow {
+      position: absolute;
+      inset: auto auto -30px -30px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255,255,255,0.65), rgba(255,255,255,0));
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-16px) translateX(12px) scale(1.04); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.8; }
     }
 
     @keyframes blink {
-      0%, 50%, 100% { opacity: 1; }
-      25%, 75% { opacity: 0; }
+      50% { opacity: 0; }
     }
 
-    .links a {
-      display: inline-block;
-      margin: 10px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: 0.3s;
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
     }
 
-    .primary {
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
-      color: white;
-    }
+    @media (max-width: 640px) {
+      .card {
+        padding: 28px 20px 24px;
+        border-radius: 24px;
+      }
 
-    .secondary {
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #cbd5f5;
-    }
+      .topline {
+        font-size: 13px;
+      }
 
-    .links a:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    }
+      .actions {
+        flex-direction: column;
+      }
 
-    .footer {
-      margin-top: 30px;
-      font-size: 12px;
-      color: #64748b;
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .lead {
+        line-height: 1.7;
+      }
     }
   </style>
 </head>
-
 <body>
-  <div class="card">
-    <h1>Bilgesu Çakır</h1>
-
-    <div class="typing">
-      <span id="text"></span><span class="cursor"></span>
-    </div>
-
-    <div class="links">
-      <a href="https://tr.linkedin.com/in/bilgesucakirr" target="_blank" class="primary">LinkedIn</a>
-      <a href="https://github.com/bilgesucakirr" target="_blank" class="secondary">GitHub</a>
-    </div>
-
-    <div class="footer">
-      küçük bir şeyler yapıyorum… yakında daha fazlası :)
+  <div class="bg-blur">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <div class="orb four"></div>
+    <div class="sparkles">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
   </div>
 
+  <main class="shell">
+    <section class="card">
+      <div class="topline">
+        <span class="dot"></span>
+        küçük bir internet köşesi
+      </div>
+
+      <h1>Bilgesu Çakır</h1>
+
+      <p class="lead">
+        Burası şimdilik sade bir giriş sayfası.
+        Zamanla şekillenecek, ama şimdiden biraz sıcak, biraz tatlı,
+        biraz da “ben buradayım” hissi versin istedim.
+      </p>
+
+      <div class="type-row">
+        <span class="typing-text" id="typingText"></span>
+        <span class="cursor"></span>
+      </div>
+
+      <div class="tags">
+        <span class="tag">toz pembe mod açık</span>
+        <span class="tag">yavaş yavaş güzelleşiyor</span>
+        <span class="tag">kahve eşliğinde düzenleniyor</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://tr.linkedin.com/in/bilgesucakirr" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/bilgesucakirr" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+
+      <div class="footer-note">
+        şimdilik burada sadece yumuşak renkler, sakin bir hava ve minik bir merhaba var
+        <span class="mini-heart">♡</span>
+      </div>
+
+      <div class="corner-glow"></div>
+    </section>
+  </main>
+
   <script>
-    const texts = [
-      "bir şeyler geliştiriyorum…",
-      "ara sıra kod yazıyorum ☕",
-      "veriyle uğraşıyorum biraz 📊",
-      "bazen de sadece düşünüyorum 🤔",
-      "yakında burası dolacak 👀"
+    const lines = [
+      "bir şeyler kurcalıyorum…",
+      "arada kod yazıyorum…",
+      "bazen sadece düşünüyorum…",
+      "sonra geri dönüp sayfayı yine değiştiriyorum :)"
     ];
 
-    let i = 0;
-    let j = 0;
-    let currentText = "";
-    let isDeleting = false;
+    const typingElement = document.getElementById("typingText");
 
-    function type() {
-      currentText = texts[i];
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-      if (!isDeleting) {
-        document.getElementById("text").innerHTML = currentText.substring(0, j++);
-        if (j > currentText.length) {
-          isDeleting = true;
-          setTimeout(type, 1200);
+    function typeLoop() {
+      const currentLine = lines[lineIndex];
+
+      if (!deleting) {
+        typingElement.textContent = currentLine.slice(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentLine.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1400);
           return;
         }
-      } else {
-        document.getElementById("text").innerHTML = currentText.substring(0, j--);
-        if (j < 0) {
-          isDeleting = false;
-          i = (i + 1) % texts.length;
-        }
-      }
 
-      setTimeout(type, isDeleting ? 40 : 70);
+        setTimeout(typeLoop, 70);
+      } else {
+        typingElement.textContent = currentLine.slice(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          deleting = false;
+          lineIndex = (lineIndex + 1) % lines.length;
+          setTimeout(typeLoop, 300);
+          return;
+        }
+
+        setTimeout(typeLoop, 36);
+      }
     }
 
-    type();
+    typeLoop();
   </script>
 </body>
 </html>
