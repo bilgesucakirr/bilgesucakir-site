@@ -4,27 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bilgesu Çakır • Personal Site</title>
-  <meta
-    name="description"
-    content="Bilgesu Çakır kişisel web sitesi"
-  />
+  <meta name="description" content="Bilgesu Çakır kişisel web sitesi" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-1: #fff7fb;
-      --bg-2: #fdeef5;
-      --bg-3: #f9dce9;
-      --card: rgba(255, 255, 255, 0.55);
-      --card-border: rgba(255, 255, 255, 0.7);
-      --text: #5d4450;
-      --muted: #8a6a77;
-      --accent: #e89ab7;
-      --accent-2: #f3b7cd;
-      --accent-3: #fff0f6;
-      --shadow: 0 20px 60px rgba(202, 136, 164, 0.18);
+      --bg-1: #fff9fb;
+      --bg-2: #fdf2f7;
+      --bg-3: #f8e4ee;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.92);
+      --text: #5a4a52;
+      --muted: #8c7480;
+      --accent: #e6a0bd;
+      --accent-2: #f2bfd3;
+      --accent-3: #fff4f8;
+      --shadow: 0 20px 50px rgba(200, 140, 165, 0.12);
     }
 
     * {
@@ -40,10 +38,10 @@
       font-family: 'Inter', sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 30%),
-        radial-gradient(circle at 85% 15%, rgba(255, 223, 236, 0.8) 0%, rgba(255,255,255,0) 28%),
-        radial-gradient(circle at 80% 85%, rgba(248, 204, 221, 0.65) 0%, rgba(255,255,255,0) 30%),
-        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 28%),
+        radial-gradient(circle at 82% 18%, rgba(247, 220, 232, 0.72) 0%, rgba(255,255,255,0) 26%),
+        radial-gradient(circle at 80% 82%, rgba(243, 205, 221, 0.52) 0%, rgba(255,255,255,0) 28%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 48%, var(--bg-3));
       overflow: hidden;
       display: grid;
       place-items: center;
@@ -60,62 +58,62 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(18px);
-      opacity: 0.55;
-      animation: floatSoft 12s ease-in-out infinite;
+      filter: blur(28px);
+      opacity: 0.42;
+      animation: floatSoft 14s ease-in-out infinite;
     }
 
     .orb.one {
-      width: 260px;
-      height: 260px;
-      background: #ffd8e6;
-      top: 6%;
+      width: 240px;
+      height: 240px;
+      background: #ffdce8;
+      top: 8%;
       left: 8%;
     }
 
     .orb.two {
-      width: 340px;
-      height: 340px;
-      background: #f6bfd4;
-      right: 5%;
-      top: 8%;
+      width: 300px;
+      height: 300px;
+      background: #f7cade;
+      right: 7%;
+      top: 10%;
       animation-delay: -4s;
     }
 
     .orb.three {
-      width: 300px;
-      height: 300px;
-      background: #ffe8f1;
-      left: 18%;
-      bottom: 2%;
+      width: 260px;
+      height: 260px;
+      background: #ffeef5;
+      left: 16%;
+      bottom: 4%;
       animation-delay: -8s;
     }
 
     .orb.four {
-      width: 200px;
-      height: 200px;
-      background: #f4c6da;
+      width: 180px;
+      height: 180px;
+      background: #f4d4e3;
       right: 14%;
-      bottom: 10%;
+      bottom: 12%;
       animation-delay: -2s;
     }
 
     .sparkles span {
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.9);
-      box-shadow: 0 0 14px rgba(255,255,255,0.9);
-      animation: twinkle 3.5s ease-in-out infinite;
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 0 10px rgba(255,255,255,0.62);
+      animation: twinkle 4s ease-in-out infinite;
     }
 
-    .sparkles span:nth-child(1) { top: 14%; left: 25%; animation-delay: 0s; }
-    .sparkles span:nth-child(2) { top: 22%; right: 18%; animation-delay: 1s; }
+    .sparkles span:nth-child(1) { top: 14%; left: 24%; animation-delay: 0s; }
+    .sparkles span:nth-child(2) { top: 26%; right: 16%; animation-delay: 1s; }
     .sparkles span:nth-child(3) { bottom: 18%; left: 20%; animation-delay: 2s; }
-    .sparkles span:nth-child(4) { bottom: 22%; right: 25%; animation-delay: 0.6s; }
-    .sparkles span:nth-child(5) { top: 48%; left: 12%; animation-delay: 1.6s; }
-    .sparkles span:nth-child(6) { top: 56%; right: 10%; animation-delay: 2.3s; }
+    .sparkles span:nth-child(4) { bottom: 22%; right: 24%; animation-delay: 0.7s; }
+    .sparkles span:nth-child(5) { top: 54%; left: 10%; animation-delay: 1.8s; }
+    .sparkles span:nth-child(6) { top: 60%; right: 12%; animation-delay: 2.6s; }
 
     .shell {
       width: min(760px, 100%);
@@ -126,21 +124,22 @@
     .card {
       position: relative;
       padding: 42px 34px 30px;
-      border-radius: 28px;
+      border-radius: 30px;
       background: var(--card);
       border: 1px solid var(--card-border);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       animation: riseIn 0.9s ease;
+      overflow: hidden;
     }
 
     .topline {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255,255,255,0.65);
-      border: 1px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.88);
       border-radius: 999px;
       padding: 10px 14px;
       font-size: 14px;
@@ -152,7 +151,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f7adc8, #e58cb0);
+      background: linear-gradient(135deg, #f3adc8, #df8fb0);
       box-shadow: 0 0 0 6px rgba(232,154,183,0.12);
       animation: pulse 2s infinite;
       flex: 0 0 auto;
@@ -164,7 +163,7 @@
       font-size: clamp(42px, 7vw, 68px);
       line-height: 1.02;
       letter-spacing: -0.02em;
-      color: #624654;
+      color: #6a4f5a;
     }
 
     .lead {
@@ -179,7 +178,7 @@
       margin-top: 22px;
       min-height: 34px;
       font-size: 16px;
-      color: #7a5866;
+      color: #7f6470;
       font-weight: 500;
       display: flex;
       align-items: center;
@@ -211,16 +210,17 @@
     .tag {
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.7);
-      border: 1px solid rgba(255,255,255,0.8);
-      color: #8a6875;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(255,255,255,0.85);
+      color: #876b77;
       font-size: 14px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .tag:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(221, 157, 181, 0.18);
+      box-shadow: 0 10px 20px rgba(221, 157, 181, 0.14);
+      background: rgba(255,255,255,0.92);
     }
 
     .actions {
@@ -244,14 +244,14 @@
 
     .btn-primary {
       color: white;
-      background: linear-gradient(135deg, #e89ab7, #d987a8);
-      box-shadow: 0 16px 30px rgba(217, 135, 168, 0.26);
+      background: linear-gradient(135deg, #e8abc2, #d98cab);
+      box-shadow: 0 16px 28px rgba(217, 135, 168, 0.18);
     }
 
     .btn-secondary {
       color: #7d5a68;
-      background: rgba(255,255,255,0.74);
-      border: 1px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.88);
     }
 
     .btn:hover {
@@ -259,11 +259,11 @@
     }
 
     .btn-primary:hover {
-      box-shadow: 0 20px 34px rgba(217, 135, 168, 0.3);
+      box-shadow: 0 18px 30px rgba(217, 135, 168, 0.22);
     }
 
     .btn-secondary:hover {
-      box-shadow: 0 14px 28px rgba(221, 157, 181, 0.16);
+      box-shadow: 0 12px 22px rgba(221, 157, 181, 0.12);
     }
 
     .footer-note {
@@ -283,9 +283,45 @@
       inset: auto auto -30px -30px;
       width: 180px;
       height: 180px;
-      background: radial-gradient(circle, rgba(255,255,255,0.65), rgba(255,255,255,0));
+      background: radial-gradient(circle, rgba(255,255,255,0.58), rgba(255,255,255,0));
       pointer-events: none;
       border-radius: 50%;
+    }
+
+    .steam {
+      position: absolute;
+      right: 38px;
+      bottom: 34px;
+      width: 60px;
+      height: 90px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .steam span {
+      position: absolute;
+      bottom: 0;
+      width: 12px;
+      height: 12px;
+      background: rgba(255,255,255,0.62);
+      border-radius: 50%;
+      filter: blur(5px);
+      animation: steamUp 3.6s infinite ease-in;
+    }
+
+    .steam span:nth-child(1) {
+      left: 8px;
+      animation-delay: 0s;
+    }
+
+    .steam span:nth-child(2) {
+      left: 24px;
+      animation-delay: 1.2s;
+    }
+
+    .steam span:nth-child(3) {
+      left: 40px;
+      animation-delay: 2.2s;
     }
 
     @keyframes riseIn {
@@ -301,17 +337,17 @@
 
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0) translateX(0) scale(1); }
-      50% { transform: translateY(-16px) translateX(12px) scale(1.04); }
+      50% { transform: translateY(-14px) translateX(10px) scale(1.03); }
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 0.9; transform: scale(1.15); }
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.15); opacity: 0.8; }
+      50% { transform: scale(1.12); opacity: 0.82; }
     }
 
     @keyframes blink {
@@ -321,6 +357,20 @@
     @keyframes bob {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-2px); }
+    }
+
+    @keyframes steamUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.95);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-72px) translateX(8px) scale(1.45);
+        opacity: 0;
+      }
     }
 
     @media (max-width: 640px) {
@@ -345,6 +395,12 @@
       .lead {
         line-height: 1.7;
       }
+
+      .steam {
+        right: 18px;
+        bottom: 18px;
+        transform: scale(0.85);
+      }
     }
   </style>
 </head>
@@ -354,8 +410,14 @@
     <div class="orb two"></div>
     <div class="orb three"></div>
     <div class="orb four"></div>
+
     <div class="sparkles">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
   </div>
 
@@ -363,15 +425,15 @@
     <section class="card">
       <div class="topline">
         <span class="dot"></span>
-        küçük bir internet köşesi
+        güzel bir yolun başlangıcı
       </div>
 
-      <h1>Bilgesu Çakır</h1>
+      <h1>Bilgesu'nun Köşesi</h1>
 
       <p class="lead">
         Burası şimdilik sade bir giriş sayfası.
-        Zamanla şekillenecek, ama şimdiden biraz sıcak, biraz tatlı,
-        biraz da “ben buradayım” hissi versin istedim.
+        Zamanla şekillenecek, ama şimdiden sıcak, sakin ve biraz da bana benzeyen
+        bir yer olsun istedim.
       </p>
 
       <div class="type-row">
@@ -380,9 +442,9 @@
       </div>
 
       <div class="tags">
-        <span class="tag">toz pembe mod açık</span>
-        <span class="tag">yavaş yavaş güzelleşiyor</span>
-        <span class="tag">kahve eşliğinde düzenleniyor</span>
+        <span class="tag">biraz fındık </span>
+        <span class="tag">biraz çay</span>
+        <span class="tag">çok az da bilge</span>
       </div>
 
       <div class="actions">
@@ -395,8 +457,14 @@
       </div>
 
       <div class="footer-note">
-        şimdilik burada sadece yumuşak renkler, sakin bir hava ve minik bir merhaba var
+        şimdilik burada sadece sakin bir hava, yumuşak renkler ve minik bir merhaba var
         <span class="mini-heart">♡</span>
+      </div>
+
+      <div class="steam">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
 
       <div class="corner-glow"></div>
@@ -406,9 +474,9 @@
   <script>
     const lines = [
       "bir şeyler kurcalıyorum…",
-      "arada kod yazıyorum…",
-      "bazen sadece düşünüyorum…",
-      "sonra geri dönüp sayfayı yine değiştiriyorum :)"
+      "çok emin değilim ama deniyorum…",
+      "sonra yine değiştiriyorum…",
+      "galiba böyle daha iyi :)"
     ];
 
     const typingElement = document.getElementById("typingText");
@@ -442,7 +510,7 @@
           return;
         }
 
-        setTimeout(typeLoop, 36);
+        setTimeout(typeLoop, 38);
       }
     }
 
